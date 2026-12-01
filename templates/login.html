@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-box">
+<h1>{{ 'Создать аккаунт' if registration else 'Вход' }}</h1>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Логин<input name="username" autocomplete="username" required maxlength="40"></label>
+<label>Пароль<input type="password" name="password" autocomplete="{{ 'new-password' if registration else 'current-password' }}" required maxlength="128" {% if registration %}minlength="8"{% endif %}></label>
+<button>{{ 'Создать аккаунт' if registration else 'Войти' }}</button>
+</form>
+{% if yandex_enabled %}
+<form class="yandex-login" method="post" action="{{ url_for('yandex_start') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button>Войти через Яндекс ID</button>
+</form>
+{% endif %}
+<p><a href="{{ url_for('login' if registration else 'register') }}">{{ 'Уже есть аккаунт' if registration else 'Создать аккаунт' }}</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      SITE_DOMAIN: "${SITE_DOMAIN:-localhost}"
+    ports:
+      - "${SITE_BIND:-127.0.0.1}:80:80"
+      - "${SITE_BIND:-127.0.0.1}:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      WEIGHT_TIMEZONE: "${WEIGHT_TIMEZONE:-Europe/Berlin}"
+      WEIGHT_SECURE_COOKIE: "1"
+      WEIGHT_BEHIND_PROXY: "1"
+      YANDEX_CLIENT_ID: "${YANDEX_CLIENT_ID:-}"
+      YANDEX_CLIENT_SECRET: "${YANDEX_CLIENT_SECRET:-}"
+      YANDEX_REDIRECT_URI: "${YANDEX_REDIRECT_URI:-}"
+    volumes:
+      - weight-data:/app/instance
+    restart: unless-stopped
+
+volumes:
+  weight-data:
+  caddy-data:
+  caddy-config:

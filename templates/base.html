@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой вес</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div><a class="site-name" href="{{ url_for('home') }}">Мой вес</a>
+{% if current_user.is_authenticated %}
+<div class="site-account">{{ current_user.username }}
+<form method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Выйти</button>
+</form>
+{% if yandex_enabled and not yandex_linked %}
+<form method="post" action="{{ url_for('yandex_start') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="intent" value="link">
+<button>Привязать Яндекс ID</button>
+</form>
+{% endif %}
+</div>
+{% endif %}
+</div></header>
+<main>
+{% for message in get_flashed_messages() %}<p role="alert" class="error">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

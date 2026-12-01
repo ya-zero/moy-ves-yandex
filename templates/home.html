@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Еженедельные замеры</h1>
+<p>Программа на 300 дней · {{ weeks[0].first.strftime('%d.%m.%Y') }} – {{ weeks[-1].last.strftime('%d.%m.%Y') }}</p>
+<div class="overview" id="overview">
+<section class="summary" aria-label="Прогресс">
+<div class="latest">Последний замер<strong>{{ latest|weight }}</strong></div>
+<p>{{ 'Цель достигнута' if not remaining else 'До цели ' ~ (remaining|weight) }}</p>
+<div class="metrics">
+<div>Старт<strong>{{ initial|weight }}</strong></div>
+<div>Цель<strong>{{ goal|weight }}</strong></div>
+<div>Изменение<strong>{{ (latest - initial)|weight(true) }}</strong></div>
+</div>
+</section>
+<section class="chart" aria-labelledby="chart-title">
+<h2 id="chart-title">Динамика веса</h2>
+<p>Пунктиром показана цель · {{ goal|weight }}</p>
+<svg viewBox="0 0 540 150" role="img" aria-label="График недельных замеров">
+<line class="goal-line" x1="18" x2="522" y1="{{ goal_y }}" y2="{{ goal_y }}"/>
+<polyline class="trend" points="{% for x,y,week,value in points %}{{ x }},{{ y }} {% endfor %}"/>
+{% for x,y,week,value in points %}<circle cx="{{ x }}" cy="{{ y }}" r="4"><title>Неделя {{ week }} · {{ value|weight }}</title></circle>{% endfor %}
+<text x="18" y="146" font-size="12">1</text><text x="510" y="146" font-size="12">43</text>
+</svg>
+</section>
+</div>
+<section aria-labelledby="weeks"><div class="bar"><h2 id="weeks">Все {{ weeks|length }} недели</h2>
+{% if current %}<a href="#week-{{ current.number }}">К текущей неделе</a>{% endif %}</div>
+<div class="grid">
+{% for week in weeks %}
+<article class="card{% if week.current %} current{% endif %}" id="week-{{ week.number }}" tabindex="-1">
+<header><h3>Неделя {{ week.number }}{% if week.current %} · текущая{% endif %}</h3></header>
+<time datetime="{{ week.first }}">{{ week.first.strftime('%d.%m.%Y') }} – {{ week.last.strftime('%d.%m.%Y') }}</time>
+<dl>
+<div class="weight"><dt>Вес</dt><dd>
+{% if week.editable %}
+<details class="week-editor"{% if edit_week == week.number %} open{% endif %}>
+<summary aria-label="{{ 'Редактировать вес' if week.entry else 'Ввести вес' }} за неделю {{ week.number }}">{{ (week.entry.weight|weight) if week.entry else 'Ввести вес' }} <span aria-hidden="true">✎</span></summary>
+{% set last_date = [week.last, today]|min %}
+{% set saved_date = week.entry.measured_on if week.entry else last_date|string %}
+{% set changing_date = edit_week == week.number and request.form.get('date') != saved_date %}
+<form method="post" action="{{ url_for('measurement', week=week.number, _anchor='week-' ~ week.number) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="weight-controls">
+<input name="weight" aria-label="Вес, кг" inputmode="decimal" maxlength="5" placeholder="кг"
+value="{{ request.form.get('weight', '') if edit_week == week.number else ('%.1f'|format(week.entry.weight / 10)|replace('.', ',') if week.entry else '') }}" required>
+<button class="save">Сохранить</button>
+</div>
+<div class="edit-actions">
+<button type="button" class="text-button" data-date aria-expanded="{{ 'true' if changing_date else 'false' }}" aria-controls="date-{{ week.number }}">Изменить дату</button>
+<button type="button" class="text-button" data-cancel>Отмена</button>
+</div>
+<label class="date-field" id="date-{{ week.number }}">
+Дата замера<input type="date" name="date" min="{{ week.first }}" max="{{ last_date }}"
+value="{{ request.form.get('date', '') if edit_week == week.number else saved_date }}" required></label>
+<p role="alert" class="error" data-error{% if edit_week != week.number or not edit_error %} hidden{% endif %}>{{ edit_error if edit_week == week.number else '' }}</p>
+</form>
+</details>
+{% else %}—{% endif %}
+</dd></div>
+<div data-delta><dt>За неделю</dt><dd>{{ week.delta|weight(true) }}</dd></div>
+<div><dt>Статус</dt><dd class="status {{ 'recorded' if week.entry or week.current else 'missed' if week.editable else 'upcoming' }}">{{ week.status }}</dd></div>
+</dl>
+</article>
+{% endfor %}
+</div></section>
+<footer>Последняя неделя длится 6 дней. Изменение за неделю рассчитывается, когда есть замеры за обе соседние недели.</footer>
+<script src="{{ url_for('static', filename='editor.js') }}" defer></script>
+{% endblock %}

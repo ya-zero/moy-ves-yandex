@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#111520;--paper:#1b2233;--ink:#f2f4ff;--muted:#b0bbd8;--line:#34405b;--accent:#b4adff;--active:#302b50;--hero:#23294a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+a{color:var(--accent);font-weight:650}h1,h2,h3,p{margin:0}button,input{font:inherit}
+button,summary{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body>header{background:var(--paper);border-bottom:1px solid var(--line)}
+body>header>div,main{max-width:1260px;margin:auto;padding:16px clamp(16px,4vw,48px)}
+body>header>div,.bar,.site-account{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.site-name{text-decoration:none}.site-account{color:var(--muted)}
+h1{font-size:clamp(34px,6vw,65px);letter-spacing:-.055em;line-height:1.04;margin:16px 0 8px}
+h1+p,.chart p,footer,time,dt{color:var(--muted)}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em}
+.overview{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr);gap:24px;margin:22px 0 28px;background:var(--hero);border:1px solid var(--line);border-radius:14px;padding:clamp(15px,3vw,30px)}
+.latest strong{display:block;font-size:clamp(37px,5vw,68px);line-height:1.2;letter-spacing:-.055em}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:18px}
+.metrics div{border-top:1px solid var(--muted);padding-top:7px;font-size:14px}.metrics strong{display:block;font-size:clamp(15px,2vw,22px)}
+.chart p{font-size:14px}.chart svg{display:block;width:100%;height:auto;max-height:215px}.chart svg text{fill:var(--muted)}
+.chart .goal-line{stroke:var(--muted);stroke-dasharray:6 5}.chart .trend{stroke:var(--accent);stroke-width:2;fill:none}.chart circle{fill:var(--accent)}
+.bar{margin-bottom:13px}.grid{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;scroll-margin:15px;min-width:0}
+.card.current{background:var(--active);border-color:var(--accent)}.card h3{font-size:17px}
+.card time{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}
+dl{margin:12px 0 0}.card dl>div{display:flex;justify-content:space-between;gap:6px;align-items:baseline;margin-top:6px}
+dt,dd{font-size:14px}dd{margin:0;text-align:right;font-weight:650;min-width:0}
+.card .weight dd{font-size:22px;letter-spacing:-.035em;flex:1}
+.status{background:var(--active);color:var(--accent);padding:3px 7px;border-radius:6px}
+.status.missed{background:#4a3927;color:#ffdc94}.status.upcoming{background:var(--bg);color:var(--muted)}
+button{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:7px 10px;font-weight:650}
+.week-editor summary{list-style:none;color:var(--accent)}.week-editor summary::-webkit-details-marker{display:none}
+.week-editor summary span{font-size:15px}.with-js .week-editor[open]>summary{display:none}
+.week-editor form{font-size:14px;letter-spacing:normal}
+.weight-controls,.edit-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.weight-controls input{width:5.5ch;flex:1;padding:5px}.weight-controls button{padding:5px 7px}
+.save{background:var(--accent);border-color:var(--accent);color:#16122e}.save:disabled{opacity:.6;cursor:wait}
+.text-button{color:var(--accent);background:none;border:0;text-decoration:underline;padding:4px 0 4px 4px;font-size:14px}
+.date-field{display:block;margin-top:4px}
+.with-js form:not(:has([data-date][aria-expanded=true])) .date-field{display:none}
+html:not(.with-js) .edit-actions{display:none}
+input{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px;min-width:0}
+.date-field input,.form-box input:not([type=hidden]){display:block;width:100%;margin-top:5px}
+.form-box{max-width:450px;margin:36px auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px}
+.form-box h1{font-size:32px;margin:0 0 16px}.form-box label{display:block;margin:12px 0}.form-box p{margin-top:12px}
+.error{background:#4a3927;color:#ffdc94;border-radius:7px;padding:6px;margin-top:5px}
+footer{padding:22px 0;font-size:14px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview{grid-template-columns:1fr;gap:16px}}
+@media(max-width:510px){.grid{grid-template-columns:1fr}}
+.yandex-login{margin-top:12px}
